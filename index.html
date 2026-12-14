@@ -538,6 +538,48 @@
 <aside class="notes">PLACEHOLDER. Replace with quotes from your testers and the changes you made after testing. Keep each quote short.</aside>
 </section>
 
+
+
+  <!-- 16b LIVE NOW -->
+<section class="slide s-live" data-title="Try the new version" data-cam="800 1880 1080">
+<style>
+.s-live .win{left:96px;top:196px;width:904px;height:480px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.s-live .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#f7f2e7}
+.s-live .bar i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.s-live .url{flex:1;margin-left:12px;padding:10px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:500 20px/1 var(--fb);color:var(--ink2);display:flex;align-items:center;gap:10px}
+.s-live .url b{color:var(--ink);font-weight:600}
+.s-live .url .live{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 18px/1 var(--ft);color:#3f7a35}
+.s-live .url .live:before{content:'';width:10px;height:10px;border-radius:50%;background:#5bb04f;box-shadow:0 0 0 0 rgba(91,176,79,.6);animation:livePulse 1.6s ease-out infinite}
+@keyframes livePulse{to{box-shadow:0 0 0 12px rgba(91,176,79,0)}}
+.s-live .shot{position:relative;flex:1;overflow:hidden}
+.s-live .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.s-live .chips{position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-wrap:wrap;gap:10px}
+.s-live .chips span{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,253,248,.95);box-shadow:var(--sh);font:600 21px/1 var(--ft);color:var(--ink)}
+.s-live .chips em{width:30px;height:30px;border-radius:50%;background:var(--tc);color:#fffdf8;display:grid;place-items:center;font:600 17px/1 var(--ft);font-style:normal}
+.s-live .open{left:1032px;top:196px;width:472px;height:480px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.s-live .open img{width:230px;height:230px;image-rendering:pixelated}
+.s-live .open b{font:600 30px/1 var(--ft);margin-top:6px}
+.s-live .open p{font-size:24px;color:var(--ink2);margin-bottom:6px}
+</style>
+<div class="head"><h2 class="rv">Try the new version</h2><p class="lede rv" style="--i:1">Every change from testing is live right now.</p></div>
+<div class="card win rv" style="--i:2">
+  <div class="bar"><i style="--c:#e58b78"></i><i style="--c:#e9b949"></i><i style="--c:#8fc47f"></i>
+    <div class="url"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>toones.vercel.app</b><span class="live">Live</span></div>
+  </div>
+  <div class="shot">
+    <img src="assets/shots/ui-home-day.jpg" alt="Toones home screen">
+    <div class="chips">
+      <span class="rv" style="--i:4"><em>1</em>Cleaner home page</span>
+      <span class="rv" style="--i:5"><em>2</em>Delete a Toone</span>
+      <span class="rv" style="--i:6"><em>3</em>Challenge after a game</span>
+    </div>
+  </div>
+</div>
+<div class="card open rv" style="--i:3"><img src="assets/qr.svg" alt="QR code"><b>Scan and try it</b><p>toones.vercel.app</p><a class="btn" href="https://toones.vercel.app" target="_blank" rel="noopener">Open the app ↗</a></div>
+<aside class="notes">Anuj. "Everything testers asked for is in the live app. The home page is cleaner, you can delete a Toone, and you can challenge a friend right from the results screen. Scan the code and try it."</aside>
+</section>
+
+  
 <!-- 13 DEPLOY -->
 <section class="slide s-ship" data-title="GitHub and deployment" data-cam="800 1880 1080">
 <style>

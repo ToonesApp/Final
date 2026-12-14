@@ -65,7 +65,7 @@ const toStage = (x, y) => { const b = $('#stage').getBoundingClientRect(), s = b
 
 /* 2 · team with name strings */
 {
-  const R = [['Rahul', 'Backend', 'Login, drops and comments', '#C45C3E'], ['Binayak', 'Frontend and ML', 'Characters, games and sound tagging', '#2A5F7A'], ['Pranish', 'Globe and security', 'The 3D globe, backend security, this deck', '#2F6A4A'], ['Anuj', 'Frontend', 'Design, UI and releases', '#D4A030']];
+  const R = [['Rahul', 'Backend', 'Login, drops and comments', '#C45C3E'], ['Binayak', 'Frontend and ML', 'Characters, games and sound tagging', '#2A5F7A'], ['Pranish', 'Globe and security', 'The 3D globe, backend security', '#2F6A4A'], ['Anuj', '2am Tester', 'Design, UI and releases', '#D4A030']];
   const box = $('#teamCards'), svg = $('#teamStr'), X = [0, 363, 726, 1088], CX = X.map(x => 96 + x + 160);
   box.innerHTML = R.map((r, i) => `<div class="card tc rv" style="--i:${2 + i};left:${X[i]}px;--c:${r[3]}"><b>${r[0]}</b><em>${r[1]}</em><span>${r[2]}</span></div>`).join('');
   hook('s-team', {

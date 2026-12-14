@@ -606,7 +606,7 @@ const toStage = (x, y) => { const b = $('#stage').getBoundingClientRect(), s = b
   const rows = $('#utRows');
   rows.innerHTML = T.map(t => `<div class="row${t[2] < 6 ? ' low' : ''}"><b>${t[0]}<small>${t[1]}</small></b><span class="track"><i data-w="${t[2] / 8 * 100}" style="--c:${t[2] < 6 ? '#e0a08a' : '#9cc68a'}"></i></span><em>${t[2]}/8</em></div>`).join('');
   hook('s-ut', { enter() { const b = $$('.track i', rows); b.forEach(i => i.style.width = 0); setTimeout(() => b.forEach((i, k) => setTimeout(() => i.style.width = i.dataset.w + '%', k * 120)), 700); } });
-  const Q = [['sol', "I didn't know I could click a pin until someone showed me.", 'Tester 2, first time on Toones'], ['ned', 'The games are fun. I played three days in a row.', 'Tester 5, plays word games daily'], ['moss', "Recording was easy, but I wasn't sure if my Toone posted.", 'Tester 7, uses voice memos a lot']];
+  const Q = [['sol', "So many things as soon as I login. Don't know what to do.", 'Tester 2, first time on Toones'], ['ned', 'I made a mistake, and now I cannot even delete my post.', 'Tester 5, sang and messed up a note'], ['moss', "It is so boring to just play the game alone and win everytime.", 'Tester 13, our most frequent player']];
   const qs = $('#ufQuotes');
   Q.forEach(([c, q, who], i) => {
     const d = document.createElement('div'); d.className = 'card q rv'; d.style.setProperty('--i', 2 + i);

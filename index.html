@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toones</title>
+<meta name="claude:search" content="A storybook-style interactive slide deck for Toones, a social map for the sounds of places. A small clay planet turns one stop per slide under a soft daytime sky while four blob characters walk on top. Slides include a retro TV for the trailer, a trail map for the live demo, a receipt printer for sound tagging, a system diagram of the tech stack, a paper plane for requests, a card catalog for the database, a train for deployment, a sunflower garden for weekly progress and envelopes for lessons.">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="world" width="1600" height="900"></canvas>
+<div id="veil"></div>
+<div id="walkers"></div>
+<div id="count"></div>
+
+<!-- 1 COVER -->
+<section class="slide s-cover" data-title="Toones" data-cam="1120 1250 640" data-crew="1.7" data-noqr>
+<style>
+.s-cover h1{left:90px;top:150px;font:600 200px/0.9 var(--ft);letter-spacing:-.02em;color:var(--ink)}
+.s-cover h1 .ch{display:inline-block}
+.s-cover.enter h1 .ch{animation:chIn 1s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d) + var(--c)*70ms)}
+@keyframes chIn{from{opacity:0;transform:translateY(90px) rotate(12deg) scale(.4)}to{opacity:1;transform:none}}
+.s-cover h1 .o{color:var(--tc)}
+.s-cover .sub{left:96px;top:356px;width:600px;font:400 32px/1.35 var(--fb);color:var(--ink2)}
+.s-cover .qr{left:96px;top:500px;width:470px;padding:16px;display:flex;align-items:center;gap:20px}
+.s-cover .qr img{width:120px;height:120px;image-rendering:pixelated}
+.s-cover .qr b{display:block;font:600 28px/1.1 var(--ft)}
+.s-cover .qr span{font-size:22px;color:var(--ink2);line-height:1.4}
+.s-cover .cls{left:96px;top:676px;font:500 22px/1 var(--fb);color:var(--ink2)}
+</style>
+<h1 id="coverT">Toones</h1>
+<p class="sub rv" style="--i:6">A map of what places sound like. Record a sound, pin it where you heard it, and anyone can listen.</p>
+<div class="card qr rv" style="--i:8"><img src="assets/qr.svg" alt="QR code"><div><b>toones.vercel.app</b><span>Scan it and try it while we talk</span></div></div>
+<p class="cls rv" style="--i:9">CS 450 · Fall 2026 · Team Toones</p>
+<aside class="notes">Pranish opens: "We're Team Toones. Toones is a map of what places sound like. Scan the code if you want to follow along." Then go to the team.</aside>
+</section>
+
+<!-- 1b THE QUESTION -->
+<section class="slide s-q" data-title="One question" data-cam="800 1880 1080">
+<style>
+.s-q .pre{left:0;width:1600px;top:118px;text-align:center;font:500 30px/1 var(--fb);color:var(--ink2)}
+.s-q .qq{left:200px;width:1200px;top:168px;text-align:center;font:600 66px/1.12 var(--ft);color:var(--ink);letter-spacing:-.01em}
+.s-q .qq b{color:var(--tc);font-weight:600}
+.s-q .media{left:96px;top:420px;width:1408px;height:190px;display:flex;gap:16px;justify-content:center;transition:opacity .8s,transform .8s cubic-bezier(.5,0,.3,1),filter .8s}
+.s-q .tile{position:relative;width:150px;height:110px;border-radius:12px;overflow:hidden;box-shadow:var(--sh);transform:rotate(var(--r)) translateY(var(--y));background:var(--g)}
+.s-q .tile:before{content:'';position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;border-radius:50%;background:var(--h)}
+.s-q .tile i{position:absolute;left:10px;bottom:8px;padding:3px 8px;border-radius:6px;background:rgba(30,30,40,.6);color:#fff;font:600 17px/1 var(--fb);font-style:normal}
+.s-q .tile .pl{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.s-q .cap{left:0;width:1600px;top:560px;text-align:center;font:400 28px/1.35 var(--fb);color:var(--ink2)}
+.s-q .wave{left:300px;width:1000px;top:440px;height:120px;display:flex;align-items:center;gap:6px;justify-content:center}
+.s-q .wave i{flex:1;max-width:10px;border-radius:5px;background:var(--tc);height:20%;animation:wv 1.2s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -90ms)}
+@keyframes wv{to{height:var(--h2)}}
+.s-q .ask{left:0;width:1600px;top:590px;text-align:center;font:600 44px/1.2 var(--ft);color:var(--tc)}
+.s-q.listen .media{opacity:0;transform:translateY(60px) scale(.92);filter:blur(6px)}
+.s-q.listen .cap{opacity:0;transition:opacity .5s}
+</style>
+<p class="pre rv">For the past 14 weeks, we chased one question:</p>
+<h2 class="qq rv" style="--i:1">How can we explore the world through what we <b>hear</b>, not just what we see?</h2>
+<div class="media" data-step="1" id="qMedia"></div>
+<p class="cap" data-step="1">Millions of photos and videos. The sound is almost always in the background.</p>
+<div class="wave" data-step="2" id="qWave"></div>
+<p class="ask" data-step="2">What if we could listen to the world instead?</p>
+<aside class="notes">Binayak. "For the past 14 weeks, we have been chasing one question." Read it. Click: "There are millions of photos and videos online. Videos do have sound, but most of the time it's in the background." Click: "What if, instead of looking at the world, we could listen to it?"</aside>
+</section>
+
+<!-- 1c THREE THINGS -->
+<section class="slide s-three" data-title="Three things" data-cam="800 1880 1080">
+<style>
+.s-three .pre{left:0;width:1600px;top:96px;text-align:center;font:600 54px/1.1 var(--ft);color:var(--ink)}
+.s-three .it{position:absolute;top:220px;width:300px;margin-left:-150px;text-align:center;transition:left .6s cubic-bezier(.6,0,.3,1),transform .7s cubic-bezier(.6,0,.3,1),opacity .5s}
+.s-three .it .ic{width:200px;height:200px;margin:0 auto;border-radius:56px;display:grid;place-items:center;background:var(--c);box-shadow:0 18px 40px rgba(40,50,80,.18),inset 0 -8px 0 rgba(0,0,0,.08)}
+.s-three .it b{display:block;font:600 34px/1.15 var(--ft);margin-top:22px;color:var(--ink);transition:opacity .3s}
+.s-three.cycle .it b{opacity:0}
+.s-three .hint{left:0;width:1600px;top:520px;text-align:center;font:600 40px/1.2 var(--ft);color:var(--ink2)}
+.s-three .hint span{display:block;font:400 28px/1.3 var(--fb);margin-top:10px;color:var(--tc)}
+.s-three.merge .it{left:800px!important;transform:scale(.2);opacity:0}
+.s-three.merge .hint{opacity:0;transition:opacity .3s}
+.s-three .final{left:0;width:1600px;top:200px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .6s .45s,transform .9s cubic-bezier(.3,1.5,.5,1) .45s;pointer-events:none}
+.s-three.merge .final{opacity:1;transform:none}
+.s-three .final .logo{display:inline-flex;align-items:center;gap:24px}
+.s-three .final svg{width:110px;height:138px}
+.s-three .final h1{font:600 180px/1 var(--ft);color:var(--ink);letter-spacing:-.02em}
+.s-three .final h1 em{font-style:normal;color:var(--tc)}
+.s-three .final p{font:400 32px/1.3 var(--fb);color:var(--ink2);margin-top:20px}
+</style>
+<p class="pre rv">Today we're introducing three things.</p>
+<div class="it" data-step="1" style="left:400px;--c:#f3d4c6"><div class="ic"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fbe7de"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div><b>A voice recorder</b></div>
+<div class="it" data-step="2" style="left:800px;--c:#d6e7f3"><div class="ic"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#4d7fa6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="#eaf3fa"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg></div><b>An interactive globe</b></div>
+<div class="it" data-step="3" style="left:1200px;--c:#dcebd2"><div class="ic"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#5b8c4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 6.9l-1 2.4A2.6 2.6 0 0 1 16 17l-1.6-2H9.6L8 17a2.6 2.6 0 0 1-4.6-.7l-1-2.4A5 5 0 0 1 7 7z" fill="#eef6e8"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.5" r=".8" fill="#5b8c4a"/><circle cx="17.5" cy="12.5" r=".8" fill="#5b8c4a"/></svg></div><b>A fun game</b></div>
+<p class="hint" data-step="4">A recorder, a globe, a game.<span>You see where this is going?</span></p>
+<div class="final" data-step="5"><div class="logo"><svg viewBox="0 0 24 30"><path d="M12 29s10-10.6 10-17.5A10 10 0 0 0 2 11.5C2 18.4 12 29 12 29z" fill="#c8694c"/><circle cx="12" cy="11.5" r="4" fill="#fffdf8"/></svg><h1>T<em>oo</em>nes</h1></div><p>Not three apps. One product.</p></div>
+<aside class="notes">Binayak. "Today we're introducing three things." Click three times: a voice recorder to capture sound, an interactive globe to explore the world, and a fun game you won't want to stop playing. Click: they start spinning. "A recorder, a globe, a game. Recorder, globe, game. You see where this is going?" Click: they merge. "These are not three different apps. It's one product, and we call it Toones."</aside>
+</section>
+
+<!-- 2 TEAM -->
+<section class="slide s-team" data-title="Our team" data-cam="800 1660 1000" data-crew="1.15" data-spread>
+<style>
+.s-team .cards{left:96px;top:196px;width:1408px;height:200px}
+.s-team .tc{position:absolute;top:0;width:320px;height:176px;padding:22px 24px}
+.s-team .tc b{display:block;font:600 36px/1 var(--ft)}
+.s-team .tc em{display:block;font:600 23px/1 var(--ft);font-style:normal;color:var(--tc);margin-top:12px}
+.s-team .tc span{display:block;font-size:22px;line-height:1.35;color:var(--ink2);margin-top:8px}
+.s-team .tc:before{content:'';position:absolute;left:0;top:22px;bottom:22px;width:5px;border-radius:0 4px 4px 0;background:var(--c)}
+.s-team svg.str{left:0;top:0;width:1600px;height:900px;pointer-events:none}
+</style>
+<div class="head"><h2 class="rv">Our team</h2><p class="lede rv" style="--i:1">Each of us owned one part of the app.</p></div>
+<svg class="str rv" style="--i:3" id="teamStr" viewBox="0 0 1600 900"></svg>
+<div class="cards" id="teamCards"></div>
+<aside class="notes">Each of us says our name and what we built, one line each. Rahul: backend, login, drops, comments. Binayak: characters, games, sound tagging. Pranish: the globe, backend security, this deck. Anuj: frontend, design, releases. Click your own character to make it sing.</aside>
+</section>
+
+<!-- 3 WHAT -->
+<section class="slide s-what" data-title="What is Toones?" data-cam="800 1880 1080">
+<style>
+.s-what .txt{left:96px;top:220px;width:620px}
+.s-what .lab{margin-bottom:14px}
+.s-what .maps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.s-what .maps span{font:500 24px/1 var(--fb);padding:10px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink2);position:relative}
+.s-what .maps span:after{content:'';position:absolute;left:10px;right:10px;top:50%;height:2px;background:var(--ink2);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.3,1) calc(var(--k)*120ms + 300ms)}
+.s-what.struck .maps span:after{transform:scaleX(1)}
+.s-what .big{font:600 40px/1.2 var(--ft);color:var(--ink);margin-bottom:34px}
+.s-what .big b{color:var(--tc);font-weight:600}
+.s-what .loop{display:flex;gap:12px}
+.s-what .loop div{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh);font:600 26px/1 var(--ft)}
+.s-what .loop i{width:32px;height:32px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font:600 20px/1 var(--ft);font-style:normal}
+.s-what .tv{left:840px;top:196px;width:664px;height:470px}
+.tvbox{position:absolute;inset:0;transition:all .9s cubic-bezier(.65,0,.25,1)}
+.tvbody{position:absolute;inset:36px 0 46px 0;border-radius:42px;background:linear-gradient(#d69a72,#c07b55);box-shadow:inset 0 5px 0 rgba(255,255,255,.22),inset 0 -8px 0 rgba(0,0,0,.1),0 24px 50px rgba(60,40,30,.22)}
+.tvscreen{position:absolute;left:32px;top:68px;width:480px;height:316px;border-radius:30px;overflow:hidden;background:#222;box-shadow:inset 0 0 0 9px #8d5a3e,inset 0 0 30px rgba(0,0,0,.6)}
+.tvscreen video{width:100%;height:100%;object-fit:cover;display:block}
+.tvscreen:after{content:'';position:absolute;inset:0;border-radius:30px;background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.2),transparent 50%);pointer-events:none}
+.tvside{position:absolute;right:30px;top:84px;width:100px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.tvside i{width:52px;height:52px;border-radius:50%;background:#f3e0c8;box-shadow:inset -4px -4px 0 rgba(0,0,0,.14)}
+.tvside u{width:72px;height:7px;border-radius:4px;background:#8d5a3e;display:block}
+.tvant{position:absolute;left:50%;top:-18px;width:4px;height:80px;background:#6b4b3a;transform-origin:bottom;border-radius:2px}
+.tvleg{position:absolute;bottom:18px;width:14px;height:42px;background:#8d5a3e;border-radius:6px}
+.tvplay{position:absolute;left:32px;top:68px;width:480px;height:316px;display:grid;place-items:center;border:0;background:rgba(30,30,50,.28);border-radius:30px;cursor:pointer;transition:opacity .4s}
+.tvplay span{display:flex;align-items:center;gap:12px;padding:12px 24px 12px 12px;border-radius:999px;background:var(--paper);font:600 28px/1 var(--ft);color:var(--ink);box-shadow:var(--sh)}
+.tvplay span i{width:46px;height:46px;border-radius:50%;background:var(--tc);display:grid;place-items:center}
+.tvplay small{position:absolute;bottom:22px;font:500 20px/1 var(--fb);color:#fff}
+.s-what.playing .tvplay{opacity:0;pointer-events:none}
+.s-what.big .tvbox{left:-840px;top:-196px;width:1600px;height:900px}
+.s-what.big .tvbody{inset:0;border-radius:0;box-shadow:none;background:#111}
+.s-what.big .tvscreen{left:0;top:0;width:1600px;height:900px;border-radius:0;box-shadow:none}
+.s-what.big .tvside,.s-what.big .tvant,.s-what.big .tvleg{opacity:0}
+.s-what.big .tvplay{left:0;top:0;width:1600px;height:900px;border-radius:0}
+.s-what.big .tv{z-index:20}
+</style>
+<div class="head"><h2 class="rv">What is Toones?</h2><p class="lede rv" style="--i:1">A social map for the sounds of places.</p></div>
+<div class="txt">
+<p class="lab rv" style="--i:2">Maps already show</p>
+<div class="maps rv" style="--i:2"><span style="--k:0">traffic</span><span style="--k:1">restaurants</span><span style="--k:2">friends</span><span style="--k:3">weather</span></div>
+<p class="big rv" style="--i:3">None of them tell you what a place <b>sounds</b> like.</p>
+<div class="loop" data-step="1"><div><i>1</i>Record</div><div><i>2</i>Pin</div><div><i>3</i>Listen</div></div>
+</div>
+<div class="tv rv" style="--i:4" id="tv"><div class="tvbox">
+<span class="tvant" style="transform:rotate(-28deg);margin-left:-60px"></span><span class="tvant" style="transform:rotate(24deg);margin-left:40px"></span>
+<span class="tvleg" style="left:90px;transform:rotate(12deg)"></span><span class="tvleg" style="right:90px;transform:rotate(-12deg)"></span>
+<div class="tvbody"></div>
+<div class="tvscreen"><video id="trailer" src="assets/trailer.mp4" poster="assets/poster.jpg" preload="metadata" playsinline></video></div>
+<div class="tvside"><i></i><i></i><u></u><u></u><u></u></div>
+<button class="tvplay" id="tvPlay"><span><i><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="#fffdf8"/></svg></i>Watch our trailer</span><small>44 seconds, plays full screen</small></button>
+</div></div>
+<aside class="notes">Maps show traffic, food, friends and weather (they get crossed out), but no map tells you what a place sounds like. Toones is that map. Click for record, pin, listen. Then play the trailer: it grows to full screen and shrinks back when it ends. Space pauses it, Esc closes it.</aside>
+</section>
+
+<!-- 4 DEMO -->
+<section class="slide s-demo" data-title="Live demo" data-cam="800 1880 1080">
+<style>
+.s-demo .map{left:96px;top:196px;width:904px;height:480px;overflow:hidden;background:#fbf5e8}
+.s-demo .map svg{position:absolute;inset:0}
+.s-demo .stop{position:absolute;width:180px;margin-left:-90px;text-align:center;cursor:pointer}
+.s-demo .stop .n{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:3px solid var(--tc);font:600 26px/1 var(--ft);color:var(--tc);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.s-demo .stop b{display:block;font:600 24px/1.1 var(--ft)}
+.s-demo .stop span{display:block;font-size:20px;line-height:1.2;color:var(--ink2);margin-top:3px}
+.s-demo .stop.done .n{background:var(--tc);color:#fff}
+.s-demo .stop.done b,.s-demo .stop.done span{opacity:.55}
+.s-demo .lab{position:absolute;left:24px;top:22px}
+.s-demo .open{left:1032px;top:196px;width:472px;height:480px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.s-demo .open img{width:250px;height:250px;image-rendering:pixelated}
+.s-demo .open b{font:600 30px/1 var(--ft);margin-top:6px}.s-demo .open p{font-size:24px;color:var(--ink2);margin-bottom:6px}
+</style>
+<div class="head"><h2 class="rv">Live demo</h2><p class="lede rv" style="--i:1">We'll follow this route through the live app.</p></div>
+<div class="card map rv" style="--i:2" id="trail"><p class="lab"><i>↻</i>Our route</p><svg viewBox="0 0 904 480" id="trailSvg"></svg></div>
+<div class="card open rv" style="--i:3"><img src="assets/qr.svg" alt="QR code"><b>Try it with us</b><p>toones.vercel.app</p><a class="btn" href="https://toones.vercel.app" target="_blank" rel="noopener">Open the app ↗</a></div>
+<aside class="notes">About 5 minutes. Click each stop on the map when you finish it so you don't lose your place. </aside>
+</section>
+
+<!-- 5 TAGGING -->
+<section class="slide s-tag" data-title="Sound tagging" data-cam="800 1880 1080">
+<style>
+.s-tag .col{top:196px}
+.s-tag .c1{left:96px;width:540px}.s-tag .c2{left:690px;width:380px}.s-tag .c3{left:1124px;width:380px}
+.s-tag .col>.lab{margin-bottom:18px}
+.s-tag .arrow{top:330px;font:600 34px/1 var(--ft);color:#b8b2a4}
+.s-tag .jars{display:flex;gap:15px}
+.s-tag .jar{width:170px;cursor:pointer;background:none;border:0;padding:0;text-align:center}
+.s-tag .jar .lid{width:116px;height:24px;margin:0 auto -4px;border-radius:8px;background:linear-gradient(#d69a72,#c07b55);transition:transform .5s cubic-bezier(.3,1.6,.5,1);position:relative;z-index:1}
+.s-tag .jar.open .lid{transform:translate(40px,-36px) rotate(30deg)}
+.s-tag .jar .glass{position:relative;height:210px;border-radius:28px 28px 38px 38px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.45) 40%,rgba(255,255,255,.65));box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),var(--sh);overflow:hidden}
+.s-tag .jar canvas{position:absolute;inset:0;width:170px;height:210px}
+.s-tag .jar b{display:block;margin-top:12px;font:600 26px/1 var(--ft);color:var(--ink)}
+.s-tag .jar:hover .glass{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px var(--tc)}
+.s-tag .fine{margin-top:22px;font-size:20px;line-height:1.4;color:var(--ink2)}
+.s-tag .pr{position:relative;height:84px;border-radius:20px 20px 12px 12px;background:linear-gradient(#66707f,#4c5563);box-shadow:var(--sh);z-index:2}
+.s-tag .pr:before{content:'';position:absolute;left:26px;right:26px;bottom:16px;height:9px;border-radius:5px;background:#2e3040}
+.s-tag .pr i{position:absolute;right:24px;top:20px;width:12px;height:12px;border-radius:50%;background:#8fd18e}
+.s-tag .pr span{position:absolute;left:24px;top:18px;font:600 22px/1 var(--ft);color:#e8edf5}
+.s-tag .roll{position:relative;margin:-20px 22px 0;height:0;overflow:hidden;transition:height .25s linear;z-index:1}
+.s-tag .slip{padding:28px 20px 22px;background:#fffefa;box-shadow:0 8px 18px rgba(40,40,60,.12);font:500 21px/1.5 var(--mono);color:#3b3d4f;-webkit-mask:linear-gradient(#000 calc(100% - 10px),transparent 0),conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:linear-gradient(#000 calc(100% - 10px),transparent 0),conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.s-tag .slip .row{display:flex;justify-content:space-between;gap:6px}
+.s-tag .slip .row u{flex:1;border-bottom:2px dotted #d4cfc2;margin-bottom:8px;text-decoration:none}
+.s-tag .slip .top{color:var(--tc);font-weight:700}
+.s-tag .slip .c{text-align:center;color:#8a8597}
+.s-tag .slip .tag{margin-top:10px;padding-top:10px;border-top:2px dashed #d4cfc2;font-weight:700;color:var(--ink);text-align:center}
+.s-tag .facts{display:flex;flex-direction:column;gap:14px}
+.s-tag .facts div{padding:16px 20px}
+.s-tag .facts b{display:block;font:600 25px/1.15 var(--ft)}
+.s-tag .facts span{display:block;font-size:21px;line-height:1.35;color:var(--ink2);margin-top:4px}
+</style>
+<div class="head"><h2 class="rv">Sound tagging</h2><p class="lede rv" style="--i:1">When you record, the app suggests what the sound is.</p></div>
+<div class="col c1 rv" style="--i:2"><p class="lab"><i>1</i>Pick a sound</p><div class="jars" id="jars"></div><p class="fine">These sounds are made in the browser and the scores are examples. The app runs the real model on your clip.</p></div>
+<p class="arrow rv" style="--i:3;left:646px">→</p>
+<div class="col c2 rv" style="--i:3"><p class="lab"><i>2</i>YAMNet scores it</p><div class="pr"><span>YAMNet</span><i></i></div><div class="roll" id="roll"><div class="slip" id="slip"></div></div></div>
+<p class="arrow rv" style="--i:4;left:1080px">→</p>
+<div class="col c3 rv" style="--i:4"><p class="lab"><i>3</i>Why it works this way</p><div class="facts">
+<div class="card"><b>521 kinds of sound</b><span>The top guess becomes the suggested tag. You can change it.</span></div>
+<div class="card"><b>Runs in the browser</b><span>TensorFlow.js runs the model, so the clip never goes to an outside AI service.</span></div>
+<div class="card"><b>It costs nothing</b><span>There is no API bill, and you don't wait on a server.</span></div></div></div>
+<aside class="notes">Open a jar. The sound plays and the printer shows the kind of list YAMNet gives back: its top guesses with a score each. The top one becomes the suggested tag. Main points on the right: it runs in the browser through TensorFlow.js, nothing goes to an outside AI service, it costs nothing, and the user can change the tag.</aside>
+</section>
+
+<!-- 6 GAMES -->
+<section class="slide s-games" data-title="Games and XP" data-cam="800 1880 1080">
+<style>
+.s-games .boxes{left:96px;top:196px;display:flex;gap:10px}
+.s-games .bx{padding:8px 16px 8px 8px;border-radius:14px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;gap:8px;font:600 22px/1 var(--ft);color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
+.s-games .bx.on{background:var(--c);color:#fff;border-color:transparent}
+.s-games .round{left:96px;top:278px;width:860px;height:392px;padding:24px 28px}
+.s-games .top{display:flex;align-items:center;gap:20px}
+.s-games .pb{position:relative;width:96px;height:96px;border:0;border-radius:50%;background:var(--c);cursor:pointer;flex:none;display:grid;place-items:center}
+.s-games .pb svg.t{position:absolute;inset:-9px;width:114px;height:114px;transform:rotate(-90deg)}
+.s-games .q b{display:block;font:600 32px/1 var(--ft)}
+.s-games .q span{display:block;font-size:22px;color:var(--ink2);margin-top:6px}
+.s-games .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.s-games .opts button{padding:13px 20px;border:1px solid var(--line);border-radius:14px;background:#f7f2e7;font:600 26px/1 var(--ft);color:var(--ink);text-align:left;cursor:pointer;transition:background .3s,transform .2s}
+.s-games .opts button:hover{transform:translateY(-2px)}
+.s-games .opts button.right{background:#cfe8c6;color:#244a1f;border-color:#9cc98e}
+.s-games .opts button.wrong{background:#f6d3ca;color:#6a2a1e;border-color:#e2a493;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.s-games .rev{display:flex;gap:18px;align-items:center;margin-top:12px;opacity:0;transform:translateY(10px);transition:.5s cubic-bezier(.2,.8,.2,1)}
+.s-games .rev.on{opacity:1;transform:none}
+.s-games .rev img{width:120px;height:88px;object-fit:cover;border-radius:10px}
+.s-games .rev p{font-size:21px;line-height:1.35}
+.s-games .rev p b{color:var(--tc)}
+.s-games .side{left:996px;top:196px;width:508px;display:flex;flex-direction:column;gap:14px}
+.s-games .xp{padding:18px 22px;display:flex;align-items:center;gap:18px}
+.s-games .lv{font:600 30px/1 var(--ft);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--paper);transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s}
+.s-games .lv.up{transform:scale(1.25);background:var(--tc)}
+.s-games .xbar{flex:1;height:18px;border-radius:9px;background:#efe7d6;overflow:hidden}
+.s-games .xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9b949,#e0a23a);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.s-games .xp em{font:600 22px/1 var(--ft);font-style:normal;color:var(--ink2)}
+.s-games .rules{padding:16px 22px;font-size:22px;display:grid;gap:6px}
+.s-games .rules h4{margin:0 0 4px;font:600 24px/1 var(--ft)}
+.s-games .rules div{display:flex;gap:8px}.s-games .rules u{flex:1;border-bottom:2px dotted #dcd3c1;margin-bottom:7px;text-decoration:none}
+.s-games .rules b{color:var(--tc);font-weight:600}
+.s-games .more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-games .more p{padding:14px 16px;border-radius:14px;font-size:21px;line-height:1.3;background:var(--c);color:var(--ink)}
+.s-games .more p b{display:block;font:600 23px/1.1 var(--ft);margin-bottom:2px}
+.s-games .credit{left:96px;top:682px;font-size:18px;color:var(--ink2)}
+</style>
+<div class="head"><h2 class="rv">Games and XP</h2><p class="lede rv" style="--i:1">Three short audio games. Try one with us.</p></div>
+<div class="boxes rv" style="--i:2" id="gboxes"></div>
+<div class="card round rv" style="--i:3" id="ground"></div>
+<div class="side">
+<div class="card xp rv" style="--i:4"><span class="lv" id="lv">LV 1</span><span class="xbar"><i id="xpbar"></i></span><em id="xpn">70 XP</em></div>
+<div class="card rules rv" style="--i:5"><h4>How you earn XP</h4><div>Drop a Toone<u></u><b>+40</b></div><div>First listen to someone's Toone<u></u><b>+12</b></div><div>Daily game<u></u><b>+15</b></div><div>New level every<u></u><b>100</b></div></div>
+<div class="more rv" style="--i:6"><p style="--c:var(--blue)"><b>5 rounds</b>15 seconds each</p><p style="--c:var(--yellow)"><b>Daily streak</b>one ranked run a day</p><p style="--c:var(--green)"><b>Leaderboards</b>friends or everyone</p><p style="--c:var(--peach)"><b>Challenges</b>same 5 rounds for both</p></div>
+</div>
+<p class="credit" id="gcredit"></p>
+<aside class="notes">Binayak. Ask the room to guess before you click. These are clips from the app: 90 rounds, 30 per game, and every clip's license is checked in CI. A right answer here gives +15 XP, the same as a daily game, so two right answers level you up. Challenges use the same seed so both players get the same rounds.</aside>
+</section>
+
+<!-- 7 DESIGN -->
+<section class="slide s-design" data-title="Design choices" data-cam="800 1880 1080">
+<style>
+.s-design .sec{top:190px;height:500px;padding:22px 26px}
+.s-design .s1{left:96px;width:684px}.s-design .s2{left:812px;width:692px}
+.s-design .sec .lab{margin-bottom:6px}
+.s-design .sec h3{display:flex;align-items:center;gap:14px;font:600 38px/1.1 var(--ft);margin:0 0 16px;color:var(--ink)}.s-design .sec h3 i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 22px/1 var(--ft);font-style:normal}
+.s-design .cmp{position:relative;height:214px;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:none;box-shadow:0 0 0 1px var(--line)}
+.s-design .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.s-design .cmp .day{clip-path:inset(0 0 0 var(--x,50%))}
+.s-design .cmp .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fffdf8}
+.s-design .cmp .h:after{content:'night  ⇆  day';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;background:#fffdf8;font:600 18px/1 var(--ft);white-space:nowrap;color:var(--ink)}
+.s-design .pal{display:flex;gap:18px;align-items:flex-start;margin-top:16px}
+.s-design .sw{text-align:center;font:500 18px/1.2 var(--fb);color:var(--ink2);flex:none}
+.s-design .sw i{display:block;width:66px;height:56px;border-radius:16px;background:var(--c);box-shadow:inset 0 -7px 0 var(--l),0 4px 8px rgba(40,40,60,.12);margin-bottom:8px}
+.s-design .ptxt{font-size:21px;line-height:1.4;color:var(--ink2);margin-top:10px}
+.s-design .ptxt b{color:var(--ink);font-weight:600}
+.s-design .clay{margin:6px 0 0 auto;display:inline-block;padding:12px 22px;border:0;border-radius:16px;background:#c45c3e;color:#fff8f4;font:600 20px/1 var(--ft);box-shadow:inset 0 -6px 0 #9a3f28,0 4px 10px rgba(80,30,20,.2);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.s-design .clay:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 #9a3f28,0 1px 3px rgba(80,30,20,.2)}
+.s-design .stage2{position:relative;height:262px;border-radius:14px;background:linear-gradient(#eef6fb,#e4f0e0 78%,#cfe3c2 78%);display:flex;align-items:flex-end;justify-content:space-around;padding:0 10px 22px}
+.s-design .tn{text-align:center}
+.s-design .tn svg{display:block;margin:0 auto}
+.s-design .tn b{display:block;font:600 22px/1 var(--ft);color:var(--ink);margin-top:2px}
+.s-design .tn:hover .jump{animation:wig .5s ease-in-out}
+@keyframes wig{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}100%{transform:none}}
+.s-design .cap{font-size:21px;line-height:1.45;color:var(--ink2);margin-top:18px}
+.s-design .cap b{color:var(--ink);font-weight:600}
+</style>
+<div class="head"><h2 class="rv">Design choices</h2><p class="lede rv" style="--i:1">Two choices shaped how Toones looks and feels.</p></div>
+<div class="card sec s1 rv" style="--i:2">
+<h3><i>1</i>A touch of clay.</h3>
+<div class="cmp" id="cmp"><img class="night" src="assets/shots/ui-home-night.jpg" alt="Home screen at night"><img class="day" src="assets/shots/ui-home-day.jpg" alt="Home screen by day"><div class="h"></div></div>
+<div class="pal">
+<span class="sw"><i style="--c:linear-gradient(#26304d,#121a30);--l:#0b1022"></i>Night</span>
+<span class="sw"><i style="--c:#c45c3e;--l:#9a3f28"></i>Terracotta</span>
+<span class="sw"><i style="--c:#fff8f4;--l:#e3d6cc"></i>Cream</span>
+<span class="sw"><i style="--c:#c6d8ea;--l:#a3bcd5"></i>Day</span>
+<button class="clay" id="clayBtn">Press me</button>
+</div>
+<p class="ptxt">One terracotta accent for anything you can press. Buttons have a <b>lip</b>, so they look like you could pick them up.</p>
+</div>
+<div class="card sec s2 rv" style="--i:3">
+<h3><i>2</i>The Toonies.</h3>
+<div class="stage2" id="tnStage"></div>
+<p class="cap">Their eyes <b>follow your cursor</b>, they <b>wiggle</b> when you hover, and they <b>hop and sing</b> when you click. If the app is about voices, it should feel alive.</p>
+</div>
+<aside class="notes">Two design choices. First, a touch of clay: drag the line to show night and day, then the palette. Night sky, day sky, warm cream, and one terracotta accent for everything you can press. Buttons have a lip so they look like you could pick them up (press "Try one"). Second, the Toonies: move the mouse so their eyes follow it, hover to make them wiggle, click one to make it hop and sing.</aside>
+</section>
+
+<!-- 8 STACK (system diagram) -->
+<section class="slide s-stack" data-title="Tech stack" data-cam="800 1880 1080">
+<style>
+.s-stack svg.gd{left:96px;top:186px;width:1408px;height:440px;overflow:visible}
+.s-stack .gd text{font-family:var(--fb)}
+.s-stack .node{cursor:pointer}
+.s-stack .node rect.b{transition:stroke-width .2s,filter .2s}
+.s-stack .node:hover rect.b,.s-stack .node.on rect.b{stroke-width:3}
+.s-stack .edge{transition:opacity .3s,stroke .3s}
+.s-stack .gd.focus .edge{opacity:.15}
+.s-stack .gd.focus .edge.hot{opacity:1;stroke:#c8694c}
+.s-stack .gd.focus .node{opacity:.45}
+.s-stack .gd.focus .node.hot,.s-stack .gd.focus .node.on{opacity:1}
+.s-stack .why{left:96px;top:640px;width:1408px;height:56px;padding:0 22px;display:flex;align-items:center;gap:14px;font-size:23px;color:var(--ink2)}
+.s-stack .why img{width:30px;height:30px}
+.s-stack .why b{font:600 24px/1 var(--ft);color:var(--ink)}
+</style>
+<div class="head"><h2 class="rv">Tech stack</h2><p class="lede rv" style="--i:1">What runs where, and how the pieces connect. Click any box.</p></div>
+<svg class="gd rv" style="--i:2" id="gd" viewBox="0 0 1408 440"></svg>
+<div class="card why rv" style="--i:3" id="why"></div>
+<aside class="notes">Read it left to right. The client is a React app built with Vite and hosted on Vercel. It talks to our Express API on Render over HTTPS with JSON and a JWT. The API uses Mongoose to read and write MongoDB Atlas, and stores audio in GridFS. Outside services: Google for sign-in, OpenFreeMap for map tiles, SMTP for reset emails. Along the bottom: GitHub Actions checks every pull request, and merging to main deploys to Vercel and Render. Click a box to show why we picked it.</aside>
+</section>
+
+<!-- 9 ARCH -->
+<section class="slide s-arch" data-title="How the parts talk" data-cam="800 1880 1080">
+<style>
+.s-arch .scene{left:96px;top:196px;width:1408px;height:420px}
+.s-arch .bld{position:absolute;top:0;width:330px;text-align:center}
+.s-arch .bld .art{height:230px}.s-arch .bld .art svg{width:100%;height:100%;display:block}
+.s-arch .bld b{display:block;font:600 30px/1 var(--ft);margin-top:8px}
+.s-arch .bld span{display:block;font-size:21px;color:var(--ink2);margin-top:6px}
+.s-arch .bld ul{list-style:none;margin:12px auto 0;padding:12px 16px;width:300px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh);font-size:20px;line-height:1.5;text-align:left}
+.s-arch .pass{position:absolute;left:885px;top:40px;width:180px;padding:14px;background:#365d78;color:#f3e7d3;border-radius:14px;box-shadow:var(--sh)}
+.s-arch .pass h4{margin:0 0 10px;font:600 21px/1.1 var(--ft);color:#f4d47c}
+.s-arch .stamps{display:flex;flex-direction:column;gap:6px}
+.s-arch .st{padding:5px 10px;border:2px solid currentColor;border-radius:8px;font:600 19px/1 var(--ft);color:rgba(255,255,255,.25)}
+.s-arch .st.on{color:#ffc0a8;animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:scale(1.7);opacity:0}to{transform:none;opacity:1}}
+.s-arch svg.fly{position:absolute;inset:0;width:1408px;height:420px;overflow:visible;pointer-events:none}
+</style>
+<div class="head"><h2 class="rv">How the parts talk</h2><p class="lede rv" style="--i:1">Follow one request from the browser to the database and back.</p></div>
+<div class="scene rv" style="--i:2" id="scene">
+<div class="bld" style="left:0"><div class="art" id="artB"></div><b>Browser</b><span>React app on Vercel</span><ul><li>YAMNet tags the clip here</li><li>api.ts adds the login token</li></ul></div>
+<div class="bld" style="left:539px"><div class="art" id="artA"></div><b>API</b><span>Express on Render</span><ul><li>/auth /sounds /games</li><li>/friends /notifications /users</li></ul></div>
+<div class="bld" style="left:1078px"><div class="art" id="artD"></div><b>Database</b><span>MongoDB Atlas</span><ul><li>11 collections</li><li>audio and photos in GridFS</li></ul></div>
+<div class="pass" id="pass"><h4>Checks at the door</h4><div class="stamps" id="stamps"></div></div>
+<svg class="fly" id="fly" viewBox="0 0 1408 420"></svg>
+</div>
+<div class="bar rv" style="--i:3"><button class="btn" data-f="drop">Drop a Toone</button><button class="btn soft" data-f="game">Daily game</button><button class="btn soft" data-f="google">Google sign-in</button><span class="out" id="alog"></span></div>
+<aside class="notes">Rahul. Press "Drop a Toone" and follow the paper plane. The browser sends HTTPS requests with JSON and a JWT. At the API every request goes through CORS, JSON parsing and a session check, then the route adds its rate limit and login check (watch the stamps). Mongoose talks to Atlas; audio goes to GridFS. Then try the daily game and Google sign-in.</aside>
+</section>
+
+<!-- 10 DATABASE -->
+<section class="slide s-db" data-title="Database" data-cam="800 1880 1080">
+<style>
+.s-db .cab{left:96px;top:196px;width:780px;padding:20px;border-radius:18px;background:linear-gradient(#bd8a66,#a87250);box-shadow:var(--sh);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s-db .dr{position:relative;height:88px;border:0;border-radius:10px;background:linear-gradient(#ead0b0,#dfc09b);box-shadow:inset 0 -3px 0 rgba(0,0,0,.1);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.s-db .dr .lb{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:5px 10px;background:#fffdf8;border:1.5px solid #9a6a4a;border-radius:4px;font:600 20px/1 var(--mono);white-space:nowrap;color:var(--ink)}
+.s-db .dr .knob{position:absolute;left:50%;bottom:13px;width:44px;height:12px;margin-left:-22px;border-radius:6px;background:#7a5640}
+.s-db .dr .tg{position:absolute;right:8px;bottom:6px;font:600 18px/1 var(--ft);padding:3px 7px;border-radius:5px;color:var(--ink)}
+.s-db .dr.on{transform:translateY(-6px);box-shadow:0 12px 18px rgba(0,0,0,.22);z-index:2}
+.s-db .dr.ref{box-shadow:0 0 0 3px #e9c45a}
+.s-db .ic{left:916px;top:196px;width:588px;height:470px;padding:24px 28px;background:#fffefa;border-radius:10px;box-shadow:var(--sh);background-image:repeating-linear-gradient(transparent 0 35px,#dde8f2 35px 37px);background-position:0 72px}
+.s-db .ic:before{content:'';position:absolute;left:0;right:0;top:64px;height:2px;background:#eba895}
+.s-db .ic h3{font:600 30px/1 var(--mono);margin:0 0 30px;color:var(--tc)}
+.s-db .ic p{font:500 23px/37px var(--mono);margin:0}
+.s-db .ic p i{font-style:normal;color:#3f7aa0}
+.s-db .ic .w{position:absolute;left:28px;right:28px;bottom:22px;font:400 22px/1.35 var(--fb);color:var(--ink2);background:#fffefa;padding-top:8px}
+.s-db .key{left:96px;top:636px;display:flex;gap:14px;font-size:21px;color:var(--ink2);align-items:center}
+.s-db .key b{font:600 18px/1 var(--ft);padding:4px 8px;border-radius:5px;color:var(--ink)}
+</style>
+<div class="head"><h2 class="rv">Database</h2><p class="lede rv" style="--i:1">MongoDB Atlas with Mongoose: 11 collections, plus GridFS for big files.</p></div>
+<div class="cab rv" style="--i:2" id="cab"></div>
+<div class="ic rv" style="--i:3" id="icard"></div>
+<div class="key rv" style="--i:4"><b style="background:#d5ebc9">2dsphere</b>map search <b style="background:#d9e7f6">unique</b>no doubles <b style="background:#fbedc2">TTL</b>deletes itself</div>
+<aside class="notes">A document database with 11 collections. Open sounds first: each Toone has a GeoJSON point with a 2dsphere index, so the globe can ask "what is near here" in one query. Likes, listens and follows are unique per pair, so you can't like twice. Notifications and reset links delete themselves (TTL). Audio and photos live in GridFS. Pull a drawer to see its fields.</aside>
+</section>
+
+<!-- 11 SECURITY -->
+<section class="slide s-sec" data-title="Login and security" data-cam="800 1880 1080">
+<style>
+.s-sec .list{left:96px;top:196px;width:580px;display:flex;flex-direction:column;gap:10px}
+.s-sec .list div{display:flex;gap:16px;align-items:flex-start;padding:14px 20px;height:116px}
+.s-sec .list svg{flex:none;margin-top:2px}
+.s-sec .list b{display:block;font:600 26px/1.1 var(--ft)}
+.s-sec .list span{display:block;font-size:21px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.s-sec .door{left:716px;top:196px;width:300px;height:468px;border-radius:150px 150px 8px 8px;background:linear-gradient(90deg,#a87250,#bd8a66 50%,#a87250);box-shadow:inset 0 0 0 12px #8c5d40,var(--sh)}
+.s-sec .door:before{content:'';position:absolute;left:36px;right:36px;top:56px;bottom:36px;border-radius:110px 110px 6px 6px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.1)}
+.s-sec .pad{position:absolute;left:180px;top:230px;width:92px;padding:9px;border-radius:12px;background:#434d5b;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.s-sec .pad i{height:18px;border-radius:4px;background:#66707f}
+.s-sec .pad u{grid-column:span 3;height:14px;border-radius:4px;background:#8fd18e;transition:background .3s;display:block}
+.s-sec .pad.no u{background:#ef8a7a}
+.s-sec .sign{position:absolute;left:30px;top:96px;width:240px;padding:14px 12px;text-align:center;background:#fffdf8;border-radius:8px;box-shadow:var(--sh);font:600 26px/1.15 var(--ft);color:var(--tc);transform-origin:50% -30px;transform:rotate(-90deg) scale(.4);opacity:0;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.s-sec .sign:before{content:'';position:absolute;left:50%;top:-30px;width:56px;height:30px;margin-left:-28px;border:3px solid #7a5640;border-bottom:0;border-radius:28px 28px 0 0}
+.s-sec .sign small{display:block;font:400 20px/1.2 var(--fb);color:var(--ink2);margin-top:6px}
+.s-sec .door.locked .sign{transform:rotate(-3deg);opacity:1;animation:swing 2.6s ease-in-out .8s infinite alternate}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.s-sec .try{left:1056px;top:196px;width:448px;height:468px;padding:24px}
+.s-sec .try h3{font:600 28px/1.1 var(--ft);margin:0 0 6px}
+.s-sec .try p{font-size:21px;color:var(--ink2);margin:0 0 16px;line-height:1.35}
+.s-sec .guess{font:500 22px/1 var(--mono);padding:12px 14px;border-radius:10px;background:#f4eee2;margin-bottom:14px}
+.s-sec .tally{min-height:52px;margin:16px 0 8px}
+.s-sec .resp{font:500 20px/1.4 var(--mono);min-height:60px}
+.s-sec .resp .e{color:#b8452c;font-weight:700}
+</style>
+<div class="head"><h2 class="rv">Login and security</h2><p class="lede rv" style="--i:1">How we protect accounts, passwords and uploads.</p></div>
+<div class="list">
+<div class="card rv" style="--i:2"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><p><b>Sessions use JWTs</b><span>Google sign-in is checked on our server. A password reset logs out old sessions.</span></p></div>
+<div class="card rv" style="--i:3"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p><b>Passwords are bcrypt hashes</b><span>We never store the password. Reset links are hashed and expire.</span></p></div>
+<div class="card rv" style="--i:4"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-7.5 7-12.5a7 7 0 0 0-14 0C5 14.5 12 22 12 22z"/></svg><p><b>Only you can delete your Toones</b><span>The server checks who owns it, not the button.</span></p></div>
+<div class="card rv" style="--i:5"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Audio links expire</b><span>Links to audio and photos are signed and last one hour.</span></p></div>
+</div>
+<div class="door rv" style="--i:3" id="door"><div class="pad" id="pad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u></div><div class="sign">Too many tries<small>come back in 15 minutes</small></div></div>
+<div class="card try rv" style="--i:4"><h3>Guess Rahul's password</h3><p>Login allows 10 wrong tries every 15 minutes.</p><div class="guess" id="guess">••••••••</div><button class="btn" id="tryBtn">Try</button> <button class="btn soft" id="tryReset">Reset</button><div class="tally" id="tally"></div><div class="resp" id="resp"></div></div>
+<aside class="notes">Pranish. Four points on the left. Then click Try fast: every wrong guess gets a 401, and the 11th gets a 429 and the door locks. Same numbers as our login rate limit: 10 failed tries per 15 minutes. Sign-up, reset and Google sign-in have their own limits.</aside>
+</section>
+
+<!-- 12 TESTING -->
+<section class="slide s-test" data-title="Testing" data-cam="800 1880 1080">
+<style>
+.s-test .nums{left:96px;top:196px;display:flex;gap:14px}
+.s-test .nums div{width:170px;padding:16px 20px}
+.s-test .nums b{display:block;font:600 52px/1 var(--ft)}
+.s-test .nums span{font-size:20px;color:var(--ink2)}
+.s-test .nums div:first-child b{color:var(--tc)}
+.s-test .how{left:668px;top:196px;width:836px;height:118px;padding:18px 24px;font-size:22px;line-height:1.45;color:var(--ink2)}
+.s-test .how b{color:var(--ink);font-weight:600}
+.s-test .road{left:96px;top:340px;width:1408px;height:270px}
+.s-test .road:before{content:'';position:absolute;left:0;right:0;bottom:16px;height:10px;border-radius:5px;background:#d8cbb2}
+.s-test .sig{position:absolute;bottom:26px;width:240px;text-align:center}
+.s-test .sig .box{width:50px;margin:0 auto;padding:7px;border-radius:13px;background:#434d5b;display:flex;flex-direction:column;gap:6px}
+.s-test .sig .box i{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
+.s-test .sig .pole{width:7px;height:30px;margin:0 auto;background:#66707f}
+.s-test .sig b{display:block;font:600 24px/1 var(--ft);margin-top:8px}
+.s-test .sig span{display:block;font-size:19px;color:var(--ink2);margin-top:4px}
+.s-test .sig.run .box i:nth-child(2){background:#eac04f;box-shadow:0 0 14px #eac04f}
+.s-test .sig.ok .box i:nth-child(3){background:#86c983;box-shadow:0 0 14px #86c983}
+.s-test .sig.bad .box i:nth-child(1){background:#e9806c;box-shadow:0 0 14px #e9806c}
+</style>
+<div class="head"><h2 class="rv">Testing</h2><p class="lede rv" style="--i:1">149 automated tests, and five checks on every pull request.</p></div>
+<div class="nums"><div class="card rv" style="--i:2"><b data-count="149">0</b><span>tests in total</span></div><div class="card rv" style="--i:3"><b data-count="124">0</b><span>on the API</span></div><div class="card rv" style="--i:4"><b data-count="25">0</b><span>in the app</span></div></div>
+<p class="card how rv" style="--i:5">We use <b>Vitest</b>. API tests start the real Express routes and send HTTP requests to them with the database mocked, so they run fast and never touch Atlas, Google or Render. The backend test plan lists <b>51 test cases</b>.</p>
+<div class="road rv" style="--i:6" id="road"></div>
+<div class="bar rv" style="--i:7"><button class="btn" id="ciGo">Open a pull request</button><span class="out" id="verdict"></span></div>
+<aside class="notes">Anuj. 149 tests: 124 on the API, 25 in the app, and 51 written test cases in the backend test plan. Click "Open a pull request" and the five CI checks turn green one by one.</aside>
+</section>
+
+<!-- 13 USER TESTING (sample data) -->
+<section class="slide s-ut" data-title="User testing" data-cam="800 1880 1080">
+<style>
+.ph{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:5px 12px;border-radius:999px;background:#fbf0cd;border:1px dashed #d6b65c;font:600 18px/1 var(--ft);color:#8a6a1e;vertical-align:middle}
+.s-ut .stats{left:96px;top:196px;width:440px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s-ut .stats div{height:116px;padding:18px 20px}
+.s-ut .stats b{display:block;font:600 44px/1 var(--ft)}
+.s-ut .stats span{display:block;font-size:21px;color:var(--ink2);margin-top:8px}
+.s-ut .how{left:96px;top:458px;width:440px;height:202px;padding:20px 22px}
+.s-ut .how h3{font:600 24px/1 var(--ft);margin:0 0 10px}
+.s-ut .how p{font-size:21px;line-height:1.45;color:var(--ink2)}
+.s-ut .tasks{left:576px;top:196px;width:928px;height:464px;padding:24px 28px}
+.s-ut .tasks h3{font:600 26px/1 var(--ft);margin:0 0 6px}
+.s-ut .tasks .sub{font-size:21px;color:var(--ink2);margin-bottom:18px}
+.s-ut .row{display:grid;grid-template-columns:250px 1fr 64px;gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.s-ut .row b{font:600 23px/1.1 var(--ft)}
+.s-ut .row small{display:block;font-size:18px;color:var(--ink2);margin-top:3px;font-weight:400}
+.s-ut .track{height:18px;border-radius:9px;background:#efe7d6;overflow:hidden}
+.s-ut .track i{display:block;height:100%;width:0;border-radius:9px;background:var(--c,#86b56f);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.s-ut .row em{font:600 23px/1 var(--ft);font-style:normal;text-align:right}
+.s-ut .row.low em{color:var(--tc)}
+</style>
+<div class="head"><h2 class="rv">User testing</h2><p class="lede rv" style="--i:1">We watched people use Toones and noted where they got stuck.<span class="ph">sample data · replace</span></p></div>
+<div class="stats">
+<div class="card rv" style="--i:2"><b>8</b><span>testers</span></div>
+<div class="card rv" style="--i:3"><b>5</b><span>tasks each</span></div>
+<div class="card rv" style="--i:4"><b>20 min</b><span>per session</span></div>
+<div class="card rv" style="--i:5"><b>4.3 / 5</b><span>average rating</span></div>
+</div>
+<div class="card how rv" style="--i:6"><h3>How we ran it</h3><p>Each tester used their own laptop and talked out loud while doing five tasks. We didn't help unless they were stuck for over a minute.</p></div>
+<div class="card tasks rv" style="--i:4"><h3>Who finished each task</h3><p class="sub">out of 8 testers, without help</p><div id="utRows"></div></div>
+<aside class="notes">PLACEHOLDER. Replace these numbers with your user-test results. Say who the testers were, how you ran the sessions, and point at the task that was hardest.</aside>
+</section>
+
+<!-- 14 USER FEEDBACK (sample data) -->
+<section class="slide s-uf" data-title="What testers told us" data-cam="800 1880 1080">
+<style>
+.s-uf .quotes{left:96px;top:196px;width:820px;display:flex;flex-direction:column;gap:14px}
+.s-uf .q{display:flex;gap:18px;align-items:center;padding:16px 22px;height:142px}
+.s-uf .q .av{flex:none;width:76px;display:grid;place-items:end center}
+.s-uf .q p{font-size:25px;line-height:1.4;color:var(--ink)}
+.s-uf .q small{display:block;font-size:19px;color:var(--ink2);margin-top:6px}
+.s-uf .chg{left:956px;top:196px;width:548px;height:454px;padding:24px 26px}
+.s-uf .chg h3{font:600 26px/1 var(--ft);margin:0 0 16px}
+.s-uf .chg li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.s-uf .chg ol{list-style:none;margin:0;padding:0}
+.s-uf .chg li i{width:32px;height:32px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font:600 19px/1 var(--ft);font-style:normal}
+.s-uf .chg li b{display:block;font:600 23px/1.2 var(--ft)}
+.s-uf .chg li span{display:block;font-size:20px;color:var(--ink2);margin-top:4px;line-height:1.35}
+</style>
+<div class="head"><h2 class="rv">What testers told us</h2><p class="lede rv" style="--i:1">Some of what testers said, and the changes we made.<span class="ph">sample data · replace</span></p></div>
+<div class="quotes" id="ufQuotes"></div>
+<div class="card chg rv" style="--i:5"><h3>What we changed</h3><ol>
+<li><i>1</i><p><b>Pins grow when you point at them</b><span>so people can tell they're clickable</span></p></li>
+<li><i>2</i><p><b>A clear "Posted" message</b><span>after you drop a Toone</span></p></li>
+<li><i>3</i><p><b>Challenge button on the results screen</b><span>right after you finish a game</span></p></li>
+</ol></div>
+<aside class="notes">PLACEHOLDER. Replace with quotes from your testers and the changes you made after testing. Keep each quote short.</aside>
+</section>
+
+<!-- 13 DEPLOY -->
+<section class="slide s-ship" data-title="GitHub and deployment" data-cam="800 1880 1080">
+<style>
+.s-ship svg.rail{left:96px;top:196px;width:1408px;height:380px;overflow:visible}
+.s-ship .stats{left:96px;top:600px;display:flex;gap:12px}
+.s-ship .stats p{display:flex;align-items:baseline;gap:8px;padding:12px 20px}
+.s-ship .stats b{font:600 34px/1 var(--ft)}
+.s-ship .stats span{font-size:20px;color:var(--ink2)}
+.s-ship .go{left:auto;right:96px;top:610px}
+</style>
+<div class="head"><h2 class="rv">GitHub and deployment</h2><p class="lede rv" style="--i:1">Every change goes through a pull request. Merging to main deploys it.</p></div>
+<svg class="rail rv" style="--i:2" id="rail" viewBox="0 0 1408 380"></svg>
+<div class="stats">
+<p class="card rv" style="--i:3"><b data-count="188">0</b><span>commits</span></p>
+<p class="card rv" style="--i:4"><b data-count="49">0</b><span>pull requests</span></p>
+<p class="card rv" style="--i:5"><b data-count="82">0</b><span>issues</span></p>
+<p class="card rv" style="--i:6"><b data-count="2">0</b><span>repos</span></p>
+</div>
+<button class="btn go rv" style="--i:7" id="shipGo">Ship a change</button>
+<aside class="notes">Our code is in the ToonesApp organization on GitHub, in two repos: toones-frontend and toones-backend. Watch the train (or press Ship a change): a branch leaves main, waits at the CI signal, gets reviewed and merges back. When it reaches main, Vercel rebuilds the app and Render redeploys the API.</aside>
+</section>
+
+<!-- 14 CODE -->
+<section class="slide s-code" data-title="Code overview" data-cam="800 1880 1080">
+<style>
+.s-code .fold{position:absolute;top:196px;width:688px}
+.s-code .tab{display:inline-flex;align-items:center;gap:10px;padding:10px 22px 20px;border-radius:14px 14px 0 0;background:#ead39d;font:600 24px/1 var(--mono);color:var(--ink);margin-bottom:-12px}
+.s-code .tab img{width:24px;height:24px}
+.s-code .inside{padding:18px;border-radius:0 16px 16px 16px;background:#f1dcaa;box-shadow:var(--sh)}
+.s-code .sheet{padding:16px 18px;background:#fffefa;border-radius:8px}
+.s-code .sheet p.t{font:600 22px/1 var(--ft);color:var(--tc);margin:0 0 10px}
+.s-code .row{display:grid;grid-template-columns:230px 1fr;gap:14px;padding:5px 8px;border-radius:8px;font-size:21px;transition:background .2s}
+.s-code .row:hover{background:#f7efdc}
+.s-code .row b{font:500 20px/1.35 var(--mono);color:var(--ink)}
+.s-code .row span{color:var(--ink2);line-height:1.35}
+</style>
+<div class="head"><h2 class="rv">Code overview</h2><p class="lede rv" style="--i:1">The frontend is split by feature, the backend by layer.</p></div>
+<div class="fold rv" style="--i:2;left:96px"><span class="tab"><img src="assets/logos/react.svg" alt="">toones-frontend</span><div class="inside"><div class="sheet"><p class="t">React + TypeScript</p><div id="fe"></div></div></div></div>
+<div class="fold rv" style="--i:3;left:816px"><span class="tab"><img src="assets/logos/nodedotjs.svg" alt="">toones-backend</span><div class="inside"><div class="sheet"><p class="t">Express + Mongoose</p><div id="be"></div></div></div></div>
+<aside class="notes">The frontend is split by feature: home, feed, games, auth. The backend is split by layer: routes, models, middleware, lib. 10 routers and 11 models.</aside>
+</section>
+
+<!-- 15 DOCS -->
+<section class="slide s-docs" data-title="Documentation" data-cam="800 1880 1080">
+<style>
+.s-docs .book{left:96px;top:196px;width:1240px;height:440px}
+.s-docs .pg{position:absolute;top:0;bottom:0;width:620px;box-shadow:var(--sh);padding:36px 44px}
+.s-docs .pg.l{left:0;border-radius:16px 0 0 16px;background:linear-gradient(90deg,#fffefa 88%,#f1ebde)}
+.s-docs .pg.r{left:620px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,#f1ebde,#fffefa 12%)}
+.s-docs .tabs{position:absolute;left:1240px;top:40px;display:flex;flex-direction:column;gap:10px}
+.s-docs .tabs button{width:150px;padding:16px 14px;border:0;border-radius:0 12px 12px 0;font:600 22px/1 var(--ft);color:var(--ink);text-align:left;cursor:pointer;transition:transform .3s;background:var(--c)}
+.s-docs .tabs button.on{transform:translateX(12px)}
+.s-docs h3{font:600 40px/1 var(--ft);margin:0 0 14px}
+.s-docs .who{font-size:24px;line-height:1.4;color:var(--ink2)}
+.s-docs .item{padding:16px 0;border-bottom:1px solid var(--line)}
+.s-docs .item b{display:block;font:600 26px/1.1 var(--ft)}
+.s-docs .item span{display:block;font-size:21px;color:var(--ink2);margin-top:4px}
+</style>
+<div class="head"><h2 class="rv">Documentation</h2><p class="lede rv" style="--i:1">What we wrote down, and who it's for.</p></div>
+<div class="book rv" style="--i:2"><div class="pg l" id="docL"></div><div class="pg r" id="docR"></div><div class="tabs" id="docTabs"></div></div>
+<aside class="notes">Click the three tabs. Technical: a README in each repo, the backend test plan, render.yaml. Decisions: 82 issues and 49 pull requests that say what changed and why. Product: this deck and its script, the trailer, the sound credits page in the app.</aside>
+</section>
+
+<!-- 16 PROGRESS -->
+<section class="slide s-prog" data-title="Our semester" data-cam="800 1880 1080">
+<style>
+.s-prog .garden{left:96px;top:196px;width:1010px;height:470px}
+.s-prog .fl{position:absolute;bottom:0;width:80px;margin-left:-40px;cursor:pointer;text-align:center;height:470px}
+.s-prog .fl .stem{position:absolute;left:50%;bottom:52px;width:7px;margin-left:-3.5px;height:0;background:#6e9f5c;border-radius:4px;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.s-prog .fl .stem:before,.s-prog .fl .stem:after{content:'';position:absolute;width:24px;height:11px;border-radius:50%;background:#86b56f;top:45%}
+.s-prog .fl .stem:before{right:6px;transform:rotate(-30deg)}.s-prog .fl .stem:after{left:6px;top:62%;transform:rotate(30deg)}
+.s-prog .fl .hd{position:absolute;left:50%;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(#7d5640 33%,transparent 34%),conic-gradient(#f0c75e 0 10%,#e9b949 0 20%,#f0c75e 0 30%,#e9b949 0 40%,#f0c75e 0 50%,#e9b949 0 60%,#f0c75e 0 70%,#e9b949 0 80%,#f0c75e 0 90%,#e9b949 0);transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1),bottom 1.2s cubic-bezier(.2,.8,.2,1);bottom:52px}
+.s-prog .fl.sprout .hd{background:#86b56f;border-radius:50% 50% 50% 0;width:20px;height:20px;margin-left:-10px}
+.s-prog .fl .pot{position:absolute;left:4px;right:4px;bottom:0;height:48px;border-radius:4px 4px 12px 12px;background:linear-gradient(#cf8a64,#b4704f)}
+.s-prog .fl .pot b{display:block;padding-top:9px;font:600 19px/1 var(--ft);color:#fffdf8}
+.s-prog .fl em{position:absolute;left:0;right:0;font:600 22px/1 var(--ft);font-style:normal;color:var(--ink);transition:bottom 1.2s cubic-bezier(.2,.8,.2,1)}
+.s-prog .fl.on .hd{box-shadow:0 0 0 4px rgba(200,105,76,.45)}
+.s-prog .pk{left:1136px;top:196px;width:368px;height:200px;padding:22px 24px}
+.s-prog .pk h3{font:600 28px/1.1 var(--ft);margin:0 0 8px;color:var(--tc)}
+.s-prog .pk p{font-size:22px;line-height:1.4;color:var(--ink)}
+.s-prog .how{left:1136px;top:412px;width:368px;display:flex;flex-direction:column;gap:12px}
+.s-prog .how p{padding:12px 18px;font-size:20px;line-height:1.35;color:var(--ink2)}
+.s-prog .how b{display:block;font:600 22px/1.2 var(--ft);color:var(--ink)}
+</style>
+<div class="head"><h2 class="rv">Our semester</h2><p class="lede rv" style="--i:1">Each flower is one week, and taller flowers had more commits. 188 in total.</p></div>
+<div class="garden rv" style="--i:2" id="garden"></div>
+<div class="card pk rv" style="--i:3" id="pk"></div>
+<div class="how">
+<p class="card rv" style="--i:4"><b>Agile, in short sprints</b>GitHub issues were our to-do list.</p>
+<p class="card rv" style="--i:5"><b>Pull request for every change</b>reviewed, with CI passing</p>
+<p class="card rv" style="--i:6"><b>Scope cut on purpose</b>desktop first, Guess Where later</p>
+</div>
+<aside class="notes">Each flower is one week, the height is how many commits we made, from the git history of both repos. Point at the tall ones: week 5 (real data on the globe and feed), week 6 (sound tagging, Google sign-in, password reset, tests and CI), week 8 (all three games), week 11 (the big UI update). Then say how long our sprints were and how we met.</aside>
+</section>
+
+<!-- 17 LESSONS -->
+<section class="slide s-less" data-title="What we learned" data-cam="800 1880 1080">
+<style>
+.s-less .env{position:absolute;top:330px;width:332px;height:330px;border:0;background:none;padding:0;cursor:pointer}
+.s-less .letter{position:absolute;left:14px;right:14px;bottom:30px;height:300px;padding:20px;background:#fffefa;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.08);text-align:left;z-index:1;transform:translateY(100px) scale(.92);opacity:0;transition:transform .8s cubic-bezier(.3,1.2,.4,1) .15s,opacity .2s .15s}
+.s-less .letter b{display:block;font:600 26px/1.15 var(--ft);margin-bottom:10px;color:var(--tc)}
+.s-less .letter p{font-size:21px;line-height:1.4;color:var(--ink);margin:0}
+.s-less .back{position:absolute;left:0;right:0;bottom:0;height:200px;border-radius:12px;background:#e6c19c;z-index:0}
+.s-less .front{position:absolute;left:0;right:0;bottom:0;height:200px;border-radius:0 0 12px 12px;z-index:2;background:linear-gradient(155deg,#f0d1ae 50%,transparent 50.3%) left/50% 100% no-repeat,linear-gradient(205deg,#f0d1ae 50%,transparent 50.3%) right/50% 100% no-repeat,#ecc9a3}
+.s-less .flap{position:absolute;left:0;right:0;bottom:110px;height:90px;z-index:3;transform-origin:50% 0;transition:transform .5s,z-index 0s .25s}
+.s-less .flap:before{content:'';position:absolute;inset:0;background:#e2b98f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.s-less .front em{position:absolute;left:0;right:0;bottom:28px;text-align:center;font:600 26px/1.15 var(--ft);font-style:normal;color:#6a4a32;padding:0 18px}
+.s-less .front i{position:absolute;left:50%;top:70px;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--tc);display:grid;place-items:center;font:600 22px/1 var(--ft);color:#fffdf8;font-style:normal;transition:opacity .3s}
+.s-less .env.open .flap{transform:rotateX(180deg);z-index:0}
+.s-less .env.open .letter{transform:translateY(-150px);opacity:1}
+.s-less .env.open .front i{opacity:0}
+</style>
+<div class="head"><h2 class="rv">What we learned</h2><p class="lede rv" style="--i:1">Four things this project taught us.</p></div>
+<aside class="notes">Click each envelope, or press → to open them in order. Binayak: the VR idea. Rahul: feed and globe. Pranish: the black square. Anuj: red CI.</aside>
+</section>
+
+<!-- 18 NEXT -->
+<section class="slide s-next" data-title="What's next" data-cam="800 1880 1080">
+<style>
+.s-next .list{left:96px;top:196px;width:1408px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.s-next .list div{padding:28px;min-height:250px}
+.s-next .list svg{display:block;margin-bottom:18px}
+.s-next .list b{display:block;font:600 32px/1.1 var(--ft)}
+.s-next .list span{display:block;font-size:23px;line-height:1.4;color:var(--ink2);margin-top:10px}
+.s-next .list i{display:block;font:600 20px/1 var(--ft);font-style:normal;color:var(--tc);margin-bottom:14px}
+</style>
+<div class="head"><h2 class="rv">What's next</h2><p class="lede rv" style="--i:1">Three things we want to build after this semester.</p></div>
+<div class="list">
+<div class="card rv" style="--i:2"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><i>Next up</i><b>A phone version</b><span>Toones is built for big screens right now.</span></div>
+<div class="card rv" style="--i:3"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i>New game</i><b>Guess Where</b><span>A game made from drops people posted, once we can blur exact locations.</span></div>
+<div class="card rv" style="--i:4"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c8694c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i>For users</i><b>Profile pages</b><span>Badges and every Toone you have dropped.</span></div>
+</div>
+<aside class="notes">Quick: phones, Guess Where, profile pages.</aside>
+</section>
+
+<!-- 19 THANKS -->
+<section class="slide s-end" data-title="Thank you" data-cam="800 1380 700" data-crew="1.1" data-spread data-noqr>
+<style>
+.s-end h2{left:0;width:1600px;top:100px;text-align:center;font-size:100px}
+.s-end .sub{left:0;width:1600px;top:226px;text-align:center;font-size:28px;color:var(--ink2)}
+.s-end .qr{left:1166px;top:330px;width:200px;padding:14px;text-align:center}
+.s-end .qr img{width:170px;height:170px;image-rendering:pixelated;display:block;margin:0 auto}
+.s-end .qr b{display:block;font:600 21px/1 var(--ft);margin-top:10px}
+.s-end .q{left:234px;top:380px;width:200px;text-align:center;font:600 40px/1 var(--ft);color:var(--tc)}
+</style>
+<h2 class="rv">Thank you!</h2>
+<p class="sub rv" style="--i:1">The planet went all the way around during our talk. Thanks for listening.</p>
+<div class="card qr rv" style="--i:2"><img src="assets/qr.svg" alt="QR code"><b>toones.vercel.app</b></div>
+<p class="q rv" style="--i:3">Questions?</p>
+<aside class="notes">Leave this up for questions. The planet made one full turn during the talk. C throws confetti.</aside>
+</section>
+
+<div id="notes"></div>
+<div id="help"><div><kbd>→</kbd>next (a clicker works too)<br><kbd>←</kbd>back<br><kbd>Space</kbd>next, or play/pause on the trailer<br><kbd>P</kbd>play/pause a video<br><kbd>F</kbd>full screen<br><kbd>N</kbd>speaker notes and timer<br><kbd>T</kbd>restart the timer<br><kbd>C</kbd>confetti<br><kbd>B</kbd>blank screen<br><kbd>H</kbd>this help</div></div>
+<div id="blank"></div>
+</div>
+<script>window.STOPS = 23;</script>
+<script src="toonie.js"></script>
+<script src="world.js"></script>
+<script src="deck.js"></script>
+<script src="slides.js"></script>
+</body>
+</html>

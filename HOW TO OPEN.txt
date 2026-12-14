@@ -1,0 +1,8 @@
+Toones final presentation (offline copy)
+
+1. Unzip this folder on the presenting laptop.
+2. Double-click index.html. It opens in Chrome or Edge with no internet.
+   (The "Open the app" button and the live demo still need Wi-Fi.)
+3. Press F for full screen and H for all the keys.
+
+Slides 15 and 16 (user testing) hold sample data: edit them in index.html (search "s-ut" and "s-uf") and slides.js (search "user testing").
